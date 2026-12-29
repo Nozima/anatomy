@@ -1,5 +1,5 @@
 
-> **This copy** is [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) (MIT) at commit `1482e84`, plus **explain mode**: named pieces with their jobs, hover tips, part names on the drawing, a take-apart, a parts list and step-by-step "how it works" under the card. See `references/explain.md` and `examples/printer-3d/`. The built example pages and PDFs of the original are left out; rebuild them with `node examples/<name>/build.mjs`.
+> **This copy** is [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) (MIT) at commit `1482e84`, plus **explain mode**: named pieces with their jobs and materials, hover tips, part names on the drawing, a take-apart, live close-ups, a parts list, a materials list and step-by-step "how it works" under the card. See `references/explain.md`, `examples/printer-3d/` and `examples/spin-bike/`. For software and systems architecture, see the sister skill [solution-architecture](https://github.com/Nozima/solution-architecture). The built example pages and PDFs of the original are left out; rebuild them with `node examples/<name>/build.mjs`.
 
 ## Instalação (esta versão, com modo explicativo)
 

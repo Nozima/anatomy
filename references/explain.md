@@ -2,7 +2,7 @@
 
 A figure in explain mode lets the reader do three things the plain card does not: find out what each piece is, see the pieces come apart, and follow how the thing works step by step. Use it whenever the subject is a device, an appliance, a tool or a machine the reader wants to understand ("how does a 3D printer work", "the anatomy of a flashlight", "what is inside a toaster"), and whenever the user asks for the parts or the pieces. It adds to the figure; every craft rule still holds.
 
-`kit/explain.mjs` does the work. `examples/printer-3d/build.mjs` is the reference.
+`kit/explain.mjs` does the work. `examples/printer-3d/build.mjs` is the reference for pieces and steps, and `examples/spin-bike/build.mjs` for materials, reference photos and close-ups.
 
 ## What the reader gets
 
@@ -51,9 +51,37 @@ In the page: `const EX = exMount({ pieces: PIECES, steps: STEPS, onFrame })`, wi
 | `exPiece(id, svg, { lift })` | Wraps a run of markup as a piece. `lift` is a screen offset, `k.axisVector(P, [dx, dy, dz])`. The same id may wrap several runs, each with its own lift (two lead screws that move apart to the left and the right). |
 | `exJoin(svg)` | Marks something that joins two pieces. It fades out in the first third of the take-apart. |
 | `exPanel({ pieces, steps, words })` | The buttons, the parts list and the steps, as HTML to put after `plateHtml(...)`. |
-| `exStyle(html)` | Adds `EX_CSS` to a page made by `pageHtml`. |
+| `exStyle(html, { materials })` | Adds `EX_CSS` and the materials' looks to a page made by `pageHtml`. |
+| `exMat(material, svg)` | Inside a piece, marks parts made of a different material. |
+| `exFigure(svg)`, `exInsets(views)` | Wrap the drawing, and show live close-ups of it under the card. |
 | `explainScript()` | From `scripts/inline-kit.mjs`: the runtime, to inline after `kitScript()`. |
 | `exMount({ pieces, steps, onFrame, seconds })` | Wires hover, tip, names, take-apart and the panel. Returns `{ share(), offsetOf(id), apart(on), names(on), focus(ids) }`. `onFrame(share)` runs every frame while anything is showing or moving. |
+
+## Materials
+
+A device is understood by what it is made of as much as by its shape. In explain mode every piece says what it is made of and why, and the drawing shows it.
+
+- **Declare the materials** the device really uses, 3 to 8 of them: `{ id, name, hue, depth, contrast, why, facts }`. `hue` is the colour of the material itself (painted steel grey, rubber near black, felt beige). `depth` (0 to 90) is how far faces move from paper toward that colour: about 45 for painted metal, 60 for bare cast metal, 80 for black plastic and rubber. `contrast` widens the gap between lit and shaded faces: about 1.3 for metals, 0.5 for matt rubber and foam.
+- **Give each piece its main material** with `exPiece(id, svg, { lift, material })` and `material` and `why` in the piece's entry. `why` is one line on that piece's choice ("steel rod, ABS knob, felt pad").
+- **Mark the exceptions inside a piece** with `exMat(material, svg)`: rubber feet on a steel bar, an aluminium pedal on a steel crank. For a second colour of the same material (a red knob), wrap by hand with `data-material` and a `style` that overrides `--ex-hue`.
+- **Why, in one line per material**: what property earns it its place in this device (dense, so it stores momentum; grips without scratching). Not a catalogue description.
+- **Numbers only with a source.** A fact such as a density goes in `facts` only when you looked it up in this session, written with its unit and its range, and the `note` under the list names where the numbers came from. When a value varies too much with the grade to quote one figure, leave it out and say so in the note. Never fill a gap from memory.
+- **Say when the materials are typical, not confirmed.** Unless the user gave the maker's specification, the note says these are the usual materials for this kind of device.
+- Pass `materials` to `exPanel`, `exMount` and `exStyle(html, { materials })`. The reader gets the material in every tip and parts row, and a materials list whose rows light up everything made of that material.
+- Materials replace the single `lit` accent as the way the eye finds things, so leave `lit` off solids in a figure that uses them. Lines and dots stay in the kit's tones.
+
+## Reference photos
+
+Before the parts list, look at the real thing.
+
+- **Find two or three photos** of the device: the user's own if they sent one, otherwise the maker's brochure or product page. Open them and look; a search result you have not seen is not a reference.
+- **Write down what you saw** before any geometry: overall layout, what hangs from what, which parts are large, the colours of each group, the small parts a person would recognise (pedals, guards, a screen, a hand wheel).
+- **Take the layout and the finish, not the picture.** The figure is your own drawing. Do not trace, do not copy logos, model names or graphics, and never put a photo in the page.
+- **Say in the caption** that the drawing is schematic, what it was based on, and what was simplified.
+
+## Close-up views
+
+`exFigure(body)` wraps the drawing, and `exInsets([{ title, text, box }])` puts live close-ups under the card: each is a window onto the same drawing, so it moves and highlights with it. `box` is `[x, y, w, h]` in the figure's units; centre it with `k.iso(point, P)`. Use two to four, on the places where the mechanism does its work and the overview is too small to read: a contact, a transmission, a joint. A cutaway is a different thing: draw the part open in the main figure (see the arcade cabinet).
 
 ## Rules
 

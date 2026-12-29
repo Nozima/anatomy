@@ -1,6 +1,6 @@
 ---
-name: anatomy
-description: Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object, with many small precise solid parts, four-tone shading, a framed card with title, hint and live readout, and calm eased motion. Use this whenever someone wants an isometric illustration, an explanatory diagram or figure, an interactive explainer, or an SVG that shows how a system, algorithm or component works, even if they never say "isometric". For a device, appliance, tool or machine, or when the user asks for its anatomy, its parts or how it works, the figure is built in explain mode: hover any piece for its name and job, show names on the drawing, take it apart, and read a parts list and step-by-step "how it works" under the card, in the user's language. Works framework-free and in React/Next.js, can add WebGL shaders inside the drawing, prints a figure as an A4 PDF, and publishes to the Anatomy community gallery when asked.
+name: "anatomy"
+description: Build crafted, highly detailed, interactive isometric SVG figures that explain a physical thing or an engineering concept as a real object, with many small precise solid parts, a framed card with title, hint and live readout, and calm eased motion. Use it for an isometric illustration, an explanatory figure or an interactive explainer of how a device, machine, tool, mechanism or physical process works. For a device, tool or machine, or when asked for its anatomy, parts or how it works, it builds in explain mode: hover a piece for its name, job and material, show names, take it apart, see close-ups, and read a parts list and step-by-step "how it works", in the user's language. For software, data, cloud, network or security architecture, use the solution-architecture skill instead. Works framework-free and in React/Next.js, can add WebGL shaders, prints an A4 PDF, and publishes to the community gallery when asked.
 license: MIT
 compatibility: Written for Claude Code; also runs in Antigravity, OpenCode, Codex and MiniMax Code. Needs Node.js 20.10+, and Chrome or Chromium for the checks.
 metadata:
@@ -23,6 +23,8 @@ Eight complete examples ship with the skill. Open the closest one before you sta
 - `examples/turning-dial/` is the optional 3D mode: a combination dial that turns in true 3D with a small robot hand on it. It has about 90 live parts in metal materials, a second turn group, a hinge, a three-hinge finger that lifts and a pod that breaks off as a free body. A WebGL LED, its light pool and sparks follow the moving parts. `stress.mjs` beside it is a dense hand of about 380 parts in a cluttered workshop, used to measure performance.
 
 - `examples/printer-3d/` is the reference for explain mode: a filament 3D printer of about 70 parts grouped into 14 named pieces, with hover tips, part names, a take-apart, a parts list and six "how it works" steps (in Portuguese, the language it was asked for in).
+
+- `examples/spin-bike/` is the reference for materials, reference photos and close-ups: a spinning bike drawn after a photo, with seven materials (steel, cast iron, aluminium, ABS, rubber, felt, foam) that colour the drawing, a materials list that lights up everything made of each one, and three live close-ups.
 
 The test rig is the quality bar for the drawing itself. The Raptor is the bar for shader work: a WebGL effect has to reach its standard of world-space, no-pop, seamless rendering.
 
@@ -85,11 +87,18 @@ When the subject is a device, an appliance, a tool or a machine that the reader 
 - **Group the drawn parts into 6 to 14 named pieces**, each with a name and a one-line role that says what it does for the whole. Write them with the parts list (workflow step 4), before any geometry. Every drawn item belongs to exactly one piece.
 - **Write 3 to 7 steps of how it works**, following the energy, material or signal through the device, each naming the pieces that take part.
 - **Wrap the pieces with `kit/explain.mjs`** (`exPiece`, `exJoin`), add the panel (`exPanel`) under the card, and mount it in the page (`exMount`). The reader then gets: hover or tap a piece for its name and job, a toggle for names on the drawing, a take-apart, a numbered parts list and the steps, each lighting its pieces.
+- **Look at the real thing first.** Find two or three photos (the user's, or the maker's), write down the layout, colours and recognisable parts you saw, and draw your own figure from that. Never trace, copy logos or put a photo in the page, and say in the caption what the drawing was based on and what was simplified.
+- **Give every piece its material and the reason for it**, and let the drawing show it: declare 3 to 8 materials with their own colour and finish, mark exceptions inside a piece with `exMat`, and quote a property with a number only when you looked it up in this session and name the source. Say when the materials are typical rather than confirmed.
+- **Add two to four live close-ups** (`exFigure`, `exInsets`) where the mechanism does its work and the overview is too small to read.
 - **Write every word in the user's language**: names, roles, steps, title, hint, caption and the buttons.
 - **The pointer identifies pieces**, so drive the model from the idle tour and the keyboard.
 - **Verify every mode**: names on, apart (with the line check), one step, one hover, and the panel at 390 px.
 
 Read `references/explain.md` first. It has the API, the rules for lifts and moving carriers, and the checks.
+
+## Software and systems
+
+For the architecture of a software system, a data platform, a network or a security scenario, use the separate `solution-architecture` skill (github.com/Nozima/solution-architecture). It shares this kit and adds a library of system components, scenarios and a failure switch. This skill is for physical things and engineering concepts.
 
 ## Setup
 

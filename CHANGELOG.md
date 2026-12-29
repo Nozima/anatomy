@@ -7,6 +7,10 @@ All notable changes to Anatomy are recorded here. The format follows [Keep a Cha
 - `kit/explain.mjs`, `references/explain.md` and `explainScript()` in `scripts/inline-kit.mjs`: named pieces with roles, hover tips, part names on the drawing, a take-apart, a parts list and "how it works" steps under the card.
 - `examples/printer-3d/`: the reference figure for explain mode.
 - `SKILL.md`: explain mode is the default for devices, appliances, tools and machines.
+- Materials: each piece has a material with its own colour and finish, a reason and sourced properties; a materials list filters the drawing (`exMat`, `exMaterialCss`).
+- Reference photos as a workflow step, and live close-up views (`exFigure`, `exInsets`).
+- `examples/spin-bike/`: the reference for materials and close-ups.
+- Architecture mode and its parts library moved to the separate `solution-architecture` skill; `exStrip` and `exStripSet` (a stage strip above the drawing) stay here.
 
 ## [Unreleased]
 
